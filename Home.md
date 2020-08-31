@@ -110,3 +110,97 @@ In a CAN network, the CAN nodes differ in the number of CAN messages they each s
 ## Integration
 Regardless of the CAN controller type, CAN controllers may be integrated, or they may — as shown in the diagram — be used as a stand-alone chip component. In this case, the microcontroller treats the CAN controller like a memory chip. The stand-alone variant is more flexible, but the on-chip variant has the advantage of requiring less space, and communication between the microcontroller and the CAN controller is faster and more reliable.
 
+***
+CAN Transceiver
+=================
+
+## Bus connection
+Previously, the CAN controller was frequently connected to the communication media (CAN bus) by a discrete circuit. Today, however, CAN transceivers handle the bus connection. A CAN transceiver always has two bus pins: one for the CAN high line (CANH) and one for the CAN low line (CANL). This is because physical signal transmission in a CAN network is symmetrical to achieve electromagnetic compatibility, and the physical transmission medium in a CAN network consists of two lines.
+
+## High / Low Speed
+Typically, a distinction is made between high-speed CAN transceivers and low-speed CAN transceivers. High-speed CAN transceivers support data rates up to 1 Mbit/s. Low-speed CAN transceivers only support data rates up to 125 kbit/s. However, low-speed CAN transceivers ensure a fault-tolerant layout of the bus interface (e.g. a failure of one of the two communication lines does not result in total communication failure).
+
+## Transceiver layout
+The figure “CAN Transceiver Layout” shows the basic layout of a high-speed CAN transceiver. When both output transistors are blocking, both CAN lines assume the same potential (0.5*Vcc), and the differential voltage is zero. As soon as both transistors conduct, this produces a differential voltage between the two lines that is a function of the load resistance. According to ISO 11898-2 this difference should be 2 Volt. Accordingly, a current of approx. 35 mA flows.
+
+## Noise immunity
+In general, CAN transceivers are characterized by very low electromagnetic emissions and a wide common mode operating range for high noise immunity. In addition, today's CAN transceivers offer ESD protection up to 8 kV. Despite its high common mode rejection in very critical use areas, a Common Mode Choke (CMC) inserted near the output can help to further reduce emissions.
+
+## Limitations
+The maximum number of CAN nodes is specified as 32 in ISO 11898. In practice, the maximum number of CAN nodes largely depends on the performance of the CAN transceivers used and whether it is a high-speed or low-speed CAN network. For example, if the TJA1050 high-speed CAN transceiver is used in a high-speed CAN network, up to 110 CAN nodes may be connected in one CAN network per specification.
+
+***
+CAN Transceiver
+=================
+
+## Bus connection
+Previously, the CAN controller was frequently connected to the communication media (CAN bus) by a discrete circuit. Today, however, CAN transceivers handle the bus connection. A CAN transceiver always has two bus pins: one for the CAN high line (CANH) and one for the CAN low line (CANL). This is because physical signal transmission in a CAN network is symmetrical to achieve electromagnetic compatibility, and the physical transmission medium in a CAN network consists of two lines.
+<p align="center">
+  <img width="460" height="300" src="https://raw.githubusercontent.com/haithemsekri/can-bus-docs/master/media/pic7-1.png">
+</p>
+
+## High / Low Speed
+Typically, a distinction is made between high-speed CAN transceivers and low-speed CAN transceivers. High-speed CAN transceivers support data rates up to 1 Mbit/s. Low-speed CAN transceivers only support data rates up to 125 kbit/s. However, low-speed CAN transceivers ensure a fault-tolerant layout of the bus interface (e.g. a failure of one of the two communication lines does not result in total communication failure).
+<p align="center">
+  <img width="460" height="300" src="https://raw.githubusercontent.com/haithemsekri/can-bus-docs/master/media/pic7-2.png">
+</p>
+
+## Transceiver layout
+The figure “CAN Transceiver Layout” shows the basic layout of a high-speed CAN transceiver. When both output transistors are blocking, both CAN lines assume the same potential (0.5*Vcc), and the differential voltage is zero. As soon as both transistors conduct, this produces a differential voltage between the two lines that is a function of the load resistance. According to ISO 11898-2 this difference should be 2 Volt. Accordingly, a current of approx. 35 mA flows.
+<p align="center">
+  <img width="460" height="300" src="https://raw.githubusercontent.com/haithemsekri/can-bus-docs/master/media/pic7-3.png">
+</p>
+
+## Noise immunity
+In general, CAN transceivers are characterized by very low electromagnetic emissions and a wide common mode operating range for high noise immunity. In addition, today's CAN transceivers offer ESD protection up to 8 kV. Despite its high common mode rejection in very critical use areas, a Common Mode Choke (CMC) inserted near the output can help to further reduce emissions.
+
+## Limitations
+The maximum number of CAN nodes is specified as 32 in ISO 11898. In practice, the maximum number of CAN nodes largely depends on the performance of the CAN transceivers used and whether it is a high-speed or low-speed CAN network. For example, if the TJA1050 high-speed CAN transceiver is used in a high-speed CAN network, up to 110 CAN nodes may be connected in one CAN network per specification.
+
+***
+CAN Bus
+=================
+
+## Differential signals
+
+Physical signal transmission in a CAN network is based on transmission of differential voltages (differential signal transmission). This effectively eliminates the negative effects of interference voltages induced by motors, ignition systems and switch contacts. Consequently, the transmission medium (CAN bus) consists of two lines: CAN high line (CANH) and CAN low line (CANL).
+
+## Twisted pair
+Twisting of the two lines reduces the magnetic field considerably. Therefore, in practice twisted pair conductors are generally used as the physical transmission medium.
+<p align="center">
+  <img width="460" height="300" src="https://raw.githubusercontent.com/haithemsekri/can-bus-docs/master/media/pic8-1.png">
+</p>
+
+## Bus termination
+Due to finite signal propagation speed, the effects of transient phenomena (reflections) grow with increasing data rate and bus extension. Terminating the ends of the communication channel using termination resistors (simulation of the electrical properties of the transmission medium) prevents reflections in a high-speed CAN network.
+The key parameter for the bus termination resistor is the so-called characteristic impedance of the electrical line. This is 120 Ohm. In contrast to ISO 11898-2, ISO 11898-3 (low-speed CAN) does not specify any bus termination resistors due to the low maximum data rate of 125 kbit/s.
+
+***
+CAN Bus Levels
+=================
+
+# Bus connection
+Physical signal transmission in a CAN network is based on differential signal transmission. The specific differential voltages depend on the bus interface that is used. A distinction is made here between the high-speed CAN bus interface (ISO 11898-2) and the low-speed bus interface (ISO 11898-3).
+
+# Voltage level
+ISO 11898-2 assigns logical “1” to a typical differential voltage of 0 Volt. The logical “0” is assigned with a typical differential voltage of 2 Volt. High-speed CAN transceivers interpret a differential voltage of more than 0.9 Volt as a dominant level within the common mode operating range, typically between 12 Volt and -12 Volt.
+Below 0.5 Volt, however, the differential voltage is interpreted as a recessive level. A hysteresis circuit increases immunity to interference voltages. ISO 11898-3 assigns a typical differential voltage of 5 Volt to logical “1”, and a typical differential voltage of 2 Volt corresponds to logical “0”.
+The figure “High-Speed CAN Bus Levels” and the figure “Low-Speed CAN Bus Levels” depict the different voltage relationships on the CAN bus.
+<p align="center">
+  <img width="420" height="300" src="https://raw.githubusercontent.com/haithemsekri/can-bus-docs/master/media/pic9-1.png">
+  <img width="420" height="300" src="https://raw.githubusercontent.com/haithemsekri/can-bus-docs/master/media/pic9-2.png">
+</p>
+
+***
+CAN Bus Logic
+=================
+
+## Dominant / Recessive
+A basic prerequisite for smooth communication in a CAN network — especially for bus access, fault indication and acknowledgement — is clear distinctions between dominant and recessive bus levels. The dominant bus level corresponds to logical “0”. The recessive bus level corresponds to logical “1”.
+The dominant bus level overwrites the recessive bus level. When different CAN nodes send dominant and recessive bus levels simultaneously, the CAN bus assumes the dominant bus level. The recessive bus level only occurs if all CAN nodes send recessive levels.
+
+### AND-logic
+In terms of logic, such behavior is AND-logic. Physically, AND-logic is implemented by a so-called open collector circuit. Practice with the interactive figure “Bus Logic” to learn about the wired-AND bus logic upon which a CAN network is based.
+<p align="center">
+  <img width="450" height="300" src="https://raw.githubusercontent.com/haithemsekri/can-bus-docs/master/media/pic10-1.png">
+</p>
