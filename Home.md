@@ -2,7 +2,7 @@
 
 Motivation for CAN 
 =================
-![](https://elearning.vector.com/pluginfile.php/504/mod_page/content/3/CAN_1.1_GRA_Networking_EN.html)
+
 ## Electronification
 The more recent history of the automobile is characterized by intensive electronification. The driving force for this can be traced primarily to continual growth of customer wishes for a modern automobile. In addition, increasingly stricter regulations are being legislated for exhaust emissions. Another factor is globalization, which increases competitive and cost pressures that result in continual innovative pressure.
 
