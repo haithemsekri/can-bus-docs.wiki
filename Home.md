@@ -87,4 +87,26 @@ AUTOSAR (AUTomotive Open System ARchiteture) provides a reference architecture f
 
 ## CAN node structure
 The figure “CAN Node” depicts the structure of a modern CAN node. Of great interest is the “Communication Services” area. AUTOSAR COM (Communication) provides standard communication services, diagnostic services (Diagnostic COM Manager) and network management services (Generic NM/CAN NM). The PDU Router (PDU: Protocol Data Unit) handles internal node communication between the individual communication layers and coordinates communication between AUTOSAR COM, the Diagnostic COM Manager and CAN TP (Transport Protocol).
+<p align="center">
+  <img width="460" height="300" src="https://raw.githubusercontent.com/haithemsekri/can-bus-docs/master/media/pic5-1.png">
+</p>
+
+***
+CAN Controller
+=================
+
+## CAN interface
+An electronic control unit (ECU) that wants to participate in CAN communication requires a CAN interface. This comprises a CAN controller and a CAN transceiver. The CAN controller fulfills communication functions prescribed by the CAN protocol, which relieves the host considerably.
+
+## CAN transceiver
+The CAN transceiver connects the CAN controller to the physical transmission medium. Usually, the two components are electrically isolated by optical or magnetic decoupling, so that although overvoltages on the CAN bus may destroy the CAN transceiver, the CAN controller and the underlying host are preserved.
+
+## Send / Receive
+In a CAN network, the CAN nodes differ in the number of CAN messages they each send or receive. There are also great differences in the frequencies of sending and receiving. For example, one CAN node might receive five different CAN messages, each at a cycle of ten milliseconds, while another CAN node just needs to receive one CAN message every 100 milliseconds. These obvious differences have resulted in two fundamental CAN controller architectures: CAN controllers with and without object storage.
+<p align="center">
+  <img width="460" height="300" src="https://raw.githubusercontent.com/haithemsekri/can-bus-docs/master/media/pic6-1.png">
+</p>
+
+## Integration
+Regardless of the CAN controller type, CAN controllers may be integrated, or they may — as shown in the diagram — be used as a stand-alone chip component. In this case, the microcontroller treats the CAN controller like a memory chip. The stand-alone variant is more flexible, but the on-chip variant has the advantage of requiring less space, and communication between the microcontroller and the CAN controller is faster and more reliable.
 
