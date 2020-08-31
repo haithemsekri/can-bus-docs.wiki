@@ -1,11 +1,6 @@
-![](https://github.com/iplayfast/beaglebone-blue/blob/master/docs/BeagleBone_Blue_pinouts.png)
+![](https://elearning.vector.com/pluginfile.php/503/mod_page/content/12/can_teaser-nopreview.png)
 
-![](https://lh3.googleusercontent.com/-wTI_jB04xIQ/WYD2N_ERJhI/AAAAAAAAABs/HCrQSYHokWkYTK-x8mJHDk2p8dM7dcWPwCLcBGAs/s1600/Pinos.jpg)
-
-* Connector pinout [details](https://github.com/beagleboard/beaglebone-blue/blob/master/BeagleBone_Blue_sch.pdf) from schematic(s)
-* [Pin Table](https://github.com/beagleboard/beaglebone-blue/blob/master/BeagleBone_Blue_Pin_Table.csv) with some Blue : Black corelation.
-
-UT1
+CAN Network
 =================
 
 ## UART (/dev/ttyS1)
