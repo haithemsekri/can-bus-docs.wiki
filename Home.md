@@ -202,5 +202,10 @@ The dominant bus level overwrites the recessive bus level. When different CAN no
 ### AND-logic
 In terms of logic, such behavior is AND-logic. Physically, AND-logic is implemented by a so-called open collector circuit. Practice with the interactive figure “Bus Logic” to learn about the wired-AND bus logic upon which a CAN network is based.
 <p align="center">
-  <img width="450" height="300" src="https://raw.githubusercontent.com/haithemsekri/can-bus-docs/master/media/pic10-1.png">
+  <img width="420" height="300" src="https://raw.githubusercontent.com/haithemsekri/can-bus-docs/master/media/pic10-1.png">
+  <img width="420" height="300" src="https://raw.githubusercontent.com/haithemsekri/can-bus-docs/master/media/pic10-2.png">
+</p>
+<p align="center">
+  <img width="420" height="300" src="https://raw.githubusercontent.com/haithemsekri/can-bus-docs/master/media/pic10-3.png">
+  <img width="420" height="300" src="https://raw.githubusercontent.com/haithemsekri/can-bus-docs/master/media/pic10-4.png">
 </p>
